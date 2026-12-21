@@ -583,15 +583,6 @@ ul{margin:0;padding:0;list-style:none}
   }
 
 })();
-
-/* Selo temporário de diagnóstico: mostra escala do Windows/navegador no canto da tela. Remover depois. */
-(() => {
-  const selo = document.createElement("div");
-  selo.textContent = "Escala desta tela: " + Math.round(window.devicePixelRatio * 100) + "%";
-  selo.style.cssText = "position:fixed;bottom:8px;right:8px;background:#000;color:#ffd34d;"
-    + "font:bold 14px system-ui;padding:6px 10px;border-radius:6px;z-index:99999;opacity:.9";
-  document.body.appendChild(selo);
-})();
 </script>
 </body>
 </html>
