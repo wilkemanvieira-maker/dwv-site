@@ -227,9 +227,12 @@ ul{margin:0;padding:0;list-style:none}
 @media (max-width:520px){.cartao{width:148px}}
 
 /* Estrela cadente: a marca registrada da DWV — animação em vídeo (GIF), proporção real 640x360 */
-.estrela-cadente{position:relative;width:100%;max-height:min(50vw,340px);aspect-ratio:640/360;
-  background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-inline:auto}
+.estrela-cadente{position:relative;width:100%;height:360px;max-height:50vh;
+  background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .estrela-cadente img{width:100%;height:100%;object-fit:cover;object-position:center}
+@media (max-width:720px){
+  .estrela-cadente{height:38vw}
+}
 @media (prefers-reduced-motion:reduce){
   .estrela-cadente img{display:none}
 }
