@@ -226,61 +226,12 @@ ul{margin:0;padding:0;list-style:none}
 .selo.disponivel,.chip.disponivel{background:var(--sol);color:var(--tinta)}
 @media (max-width:520px){.cartao{width:148px}}
 
-/* Estrela cadente: a marca registrada da DWV, cruzando e virando a 1ª de 5 estrelas */
-.estrela-cadente{position:relative;height:96px;background:#07070c;overflow:hidden;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.ec-rastro{position:absolute;top:30px;left:0;width:100%;height:30px;overflow:visible}
-.ec-rastro-risco{position:absolute;top:50%;left:8%;width:0;height:2px;transform:translateY(-50%);
-  background:linear-gradient(to right, rgba(255,211,77,0), rgba(255,211,77,.85) 70%, #ffd34d);
-  animation:ec-risco-cresce 4.2s cubic-bezier(.25,.75,.3,1) 1 forwards;
-}
-@keyframes ec-risco-cresce{
-  0%{width:0; opacity:0}
-  10%{opacity:1}
-  46%{width:42%; opacity:1}
-  100%{width:42%; opacity:1}
-}
-.ec-cometa{position:absolute;top:30px;left:8%;width:10px;height:10px;border-radius:50%;
-  margin-top:-5px;
-  background:#ffd34d;box-shadow:0 0 12px 3px rgba(255,211,77,.9);
-  filter:drop-shadow(0 0 6px #ffd34d);
-  animation:ec-voa 4.2s cubic-bezier(.25,.75,.3,1) 1 forwards;
-}
-@keyframes ec-voa{
-  0%{left:8%; opacity:0; transform:scale(.6)}
-  8%{opacity:1; transform:scale(1)}
-  46%{left:50%; transform:scale(1)}
-  52%{transform:scale(1.5)}
-  60%{transform:scale(1)}
-  100%{left:50%}
-}
-.ec-estrelas{position:relative;display:inline-flex;gap:8px;align-items:center;height:16px}
-.ec-estrelas i{display:inline-block;width:11px;height:11px;background:#ffd34d;opacity:0;
-  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
-  animation:ec-brilha 4.2s ease-out 1 forwards;
-}
-.ec-estrelas i:nth-child(1){animation-delay:1.95s}
-.ec-estrelas i:nth-child(2){animation-delay:2.25s}
-.ec-estrelas i:nth-child(3){animation-delay:2.55s}
-.ec-estrelas i:nth-child(4){animation-delay:2.85s}
-.ec-estrelas i:nth-child(5){animation-delay:3.15s}
-@keyframes ec-brilha{
-  0%{opacity:0;transform:scale(.3)}
-  55%{opacity:1;transform:scale(1.4)}
-  75%{opacity:1;transform:scale(1)}
-  100%{opacity:1;transform:scale(1)}
-}
-.ec-logo{position:relative;font-family:var(--display,inherit);font-weight:800;letter-spacing:.1em;
-  font-size:1.3rem;color:#ffd34d;text-shadow:0 0 14px rgba(255,211,77,.55);
-  opacity:0;animation:ec-logo-surge .8s ease-out 3.4s 1 forwards}
-@keyframes ec-logo-surge{
-  0%{opacity:0;transform:translateY(6px)}
-  100%{opacity:1;transform:translateY(0)}
-}
+/* Estrela cadente: a marca registrada da DWV — animação em vídeo (GIF) */
+.estrela-cadente{position:relative;height:96px;background:#000;overflow:hidden;
+  display:flex;align-items:center;justify-content:center}
+.estrela-cadente img{width:100%;height:100%;object-fit:cover;object-position:center}
 @media (prefers-reduced-motion:reduce){
-  .ec-cometa,.ec-rastro-risco,.ec-estrelas i,.ec-logo{animation:none;opacity:1;transform:none}
-  .ec-rastro-risco{width:42%}
-  .ec-cometa{left:50%}
+  .estrela-cadente img{display:none}
 }
 
 /* Seções */
@@ -408,13 +359,8 @@ ul{margin:0;padding:0;list-style:none}
     </div>
     <div class="janela"><ul class="trilho" id="trilho" aria-label="Produtos da vitrine"></ul></div>
   </div>
-  <div class="estrela-cadente" id="estrelaCadente" aria-hidden="true">
-    <span class="ec-rastro-risco"></span>
-    <span class="ec-cometa"></span>
-    <span class="ec-estrelas">
-      <i></i><i></i><i></i><i></i><i></i>
-    </span>
-    <span class="ec-logo">DWV</span>
+  <div class="estrela-cadente" aria-hidden="true">
+    <img src="img/estrela-cadente-dwv.gif" alt="" loading="lazy">
   </div>
 </section>
 
@@ -629,17 +575,6 @@ ul{margin:0;padding:0;list-style:none}
     t.hidden = false;
   }
 
-})();
-
-/* Estrela cadente: repete o ciclo inteiro a cada 7s, clonando o bloco pra reiniciar as animações "forwards". */
-(() => {
-  const intervaloMs = 7000;
-  setInterval(() => {
-    const atual = document.getElementById("estrelaCadente");
-    if (!atual) return;
-    const novo = atual.cloneNode(true);
-    atual.replaceWith(novo);
-  }, intervaloMs);
 })();
 </script>
 </body>
